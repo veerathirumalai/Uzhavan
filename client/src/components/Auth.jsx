@@ -7,6 +7,10 @@ const Auth = () => {
     const [step, setStep] = useState(1); 
 
     const [name, setName] = useState('');
+    const [age, setAge] = useState('');
+    const [gender, setGender] = useState('');
+    const [village, setVillage] = useState('');
+    const [hubNumber, setHubNumber] = useState('');
     const [phone, setPhone] = useState('');
     const [otp, setOtp] = useState('');
     const [role, setRole] = useState('consumer'); 
@@ -17,7 +21,15 @@ const Auth = () => {
     const handleRegister = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://localhost:5000/register', { name, phone, role });
+            const response = await axios.post('http://localhost:5000/register', {
+                name,
+                age: Number(age),
+                gender,
+                village,
+                hubNumber,
+                phone,
+                role
+            });
             if (response.data.status === "Success") {
                 alert("வெற்றிகரமாகப் பதிவு செய்யப்பட்டது! இப்போது உள்நுழையலாம்.");
                 setIsLogin(true);
@@ -27,7 +39,11 @@ const Auth = () => {
             }
         } catch (error) {
             console.error(error);
-            alert("Backend சர்வர் இயங்கவில்லை அல்லது பிழை உள்ளது!");
+            if (error.response && error.response.status === 409) {
+                alert("பதிவு செய்ய முடியவில்லை! எண் ஏற்கனவே பயன்பாட்டில் இருக்கலாம்.");
+            } else {
+                alert("Backend சர்வர் இயங்கவில்லை அல்லது பிழை உள்ளது!");
+            }
         }
     };
 
@@ -44,7 +60,11 @@ const Auth = () => {
             }
         } catch (error) {
             console.error(error);
-            alert("Backend சர்வர் இயங்கவில்லை!");
+            if (error.response && error.response.status === 404) {
+                alert("இந்த மொபைல் எண் பதிவு செய்யப்படவில்லை!");
+            } else {
+                alert("Backend சர்வர் இயங்கவில்லை!");
+            }
         }
     };
 
@@ -55,6 +75,15 @@ const Auth = () => {
             const response = await axios.post('http://localhost:5000/verify-otp', { phone, otp });
             if (response.data.status === "Success") {
                 const userRole = response.data.role; 
+                localStorage.setItem('agritamil_currentUser', JSON.stringify({
+                    id: response.data.id,
+                    name: response.data.name,
+                    age: response.data.age,
+                    gender: response.data.gender,
+                    village: response.data.village,
+                    hubNumber: response.data.hubNumber,
+                    role: userRole
+                }));
                 
                 // Role அடிப்படையில் சரியான பக்கத்திற்கு அனுப்புதல்
                 if (userRole === 'farmer') {
@@ -67,7 +96,13 @@ const Auth = () => {
             }
         } catch (error) {
             console.error(error);
-            alert("சர்வர் பிழை!");
+            if (error.response && error.response.status === 400) {
+                alert("தவறான OTP!");
+            } else if (error.response && error.response.status === 404) {
+                alert("இந்த மொபைல் எண் பதிவு செய்யப்படவில்லை!");
+            } else {
+                alert("சர்வர் பிழை!");
+            }
         }
     };
 
@@ -89,6 +124,15 @@ const Auth = () => {
                         </label>
                     </div>
                     <input type="text" placeholder="உங்கள் பெயர்" value={name} onChange={(e) => setName(e.target.value)} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+                    <input type="number" placeholder="வயது (Age)" value={age} onChange={(e) => setAge(e.target.value)} min="1" max="120" required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+                    <select value={gender} onChange={(e) => setGender(e.target.value)} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}>
+                        <option value="" disabled>பாலினம் (Gender)</option>
+                        <option value="male">ஆண் (Male)</option>
+                        <option value="female">பெண் (Female)</option>
+                        <option value="other">மற்றவை (Other)</option>
+                    </select>
+                    <input type="text" placeholder="கிராமம் (Village)" value={village} onChange={(e) => setVillage(e.target.value)} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
+                    <input type="text" placeholder="Hub number" value={hubNumber} onChange={(e) => setHubNumber(e.target.value)} required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
                     <input type="tel" placeholder="மொபைல் எண் (10 இலக்கம்)" value={phone} onChange={(e) => setPhone(e.target.value)} pattern="[0-9]{10}" required style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }} />
                     <button type="submit" style={{ padding: '12px', backgroundColor: '#27ae60', color: 'white', border: 'none', borderRadius: '5px', fontWeight: 'bold', cursor: 'pointer' }}>பதிவு செய்</button>
                 </form>

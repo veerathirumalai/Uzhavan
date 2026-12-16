@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -14,9 +16,7 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.4",
     "express": "^5.2.1",
-    "mysql": "^2.18.1",
-    "mysql2": "^3.24.5",
-    "pg": "^8.23.0"
+    "mongoose": "^9.6.3"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

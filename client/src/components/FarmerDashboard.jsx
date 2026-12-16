@@ -185,7 +185,7 @@ function FarmerDashboard() {
                     <option value="காய்கறிகள்">காய்கறிகள்</option>
                     <option value="பழங்கள்">பழங்கள்</option>
                     <option value="கீரைகள்">கீரைகள்</option>
-                    <option value="தானியங்கள்">தானியங்கள்</option>
+                    <option value="தானியங்கள்">தானிங்கள்</option>
                   </select>
                 </div>
 
