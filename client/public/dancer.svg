@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200">
+  <defs>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c88a1e"/>
+      <stop offset="50%" stop-color="#8a5a1c"/>
+      <stop offset="100%" stop-color="#5c3810"/>
+    </linearGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5a93c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8a5a1c" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Thiruvachi Temple Arch -->
+  <path d="M26,164 A56,64 0 1,1 134,164" fill="none" stroke="url(#halo)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="80" cy="24" r="4" fill="#c88a1e" opacity="0.7"/>
+  <circle cx="44" cy="40" r="3" fill="#c88a1e" opacity="0.6"/>
+  <circle cx="116" cy="40" r="3" fill="#c88a1e" opacity="0.6"/>
+  <circle cx="25" cy="82" r="3" fill="#c88a1e" opacity="0.6"/>
+  <circle cx="135" cy="82" r="3" fill="#c88a1e" opacity="0.6"/>
+
+  <!-- Crown & Kondai (Hair Bun with Flower Garland) -->
+  <path d="M70,46 Q80,28 90,46 Z" fill="url(#bronze)"/>
+  <circle cx="94" cy="54" r="6" fill="url(#bronze)"/>
+  <!-- Head -->
+  <circle cx="80" cy="55" r="10" fill="url(#bronze)"/>
+
+  <!-- Graceful Classical Mudra Arms -->
+  <path d="M72,72 Q52,78 42,60 L34,48" fill="none" stroke="url(#bronze)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="33" cy="46" r="3.5" fill="#c88a1e"/>
+  <path d="M88,72 Q110,76 118,90 L102,96" fill="none" stroke="url(#bronze)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="100" cy="96" r="3.5" fill="#c88a1e"/>
+
+  <!-- Torso & Waist Ornament -->
+  <path d="M71,69 L89,69 L85,99 L75,99 Z" fill="url(#bronze)"/>
+  <rect x="72" y="96" width="16" height="4" rx="2" fill="#e5a93c"/>
+
+  <!-- Pleated Classical Silk Fan Skirt -->
+  <path d="M74,99 L86,99 L106,130 L80,120 L54,130 Z" fill="url(#bronze)"/>
+
+  <!-- Araimandi Bharatanatyam Bent Knees -->
+  <path d="M72,106 L50,128 L66,154" fill="none" stroke="url(#bronze)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88,106 L110,128 L94,154" fill="none" stroke="url(#bronze)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Salangai (Ankle Bells) & Feet -->
+  <path d="M66,155 L52,158 M94,155 L108,158" fill="none" stroke="url(#bronze)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Lotus Padmapeetham Pedestal -->
+  <path d="M36,164 Q80,154 124,164 L132,176 H28 Z" fill="url(#bronze)"/>
+  <rect x="22" y="176" width="116" height="9" rx="4" fill="#5c3810"/>
+</svg>

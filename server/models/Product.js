@@ -12,6 +12,10 @@ const productSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    name_en: {
+        type: String,
+        trim: true
+    },
     category: {
         type: String,
         required: true,
@@ -27,6 +31,11 @@ const productSchema = new mongoose.Schema({
         required: true,
         min: 0
     },
+    image: { type: String, maxlength: 1500000, match: /^data:image\// },
+    discount_percent: { type: Number, default: 0, min: 0, max: 70 },
+    hub_code: { type: String, index: true },
+    farmer_name: String,
+    village: String,
     harvest_date: {
         type: Date,
         default: Date.now

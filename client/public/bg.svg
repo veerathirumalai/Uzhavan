@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf8ee"/>
+      <stop offset="65%" stop-color="#f7ecd7"/>
+      <stop offset="100%" stop-color="#efe0c2"/>
+    </linearGradient>
+    <linearGradient id="gopuramGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c1d26" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8a5a1c" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="kolamGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="1.4" fill="#8a5a1c" opacity="0.14"/>
+      <circle cx="0" cy="0" r="1" fill="#7c1d26" opacity="0.09"/>
+      <circle cx="48" cy="0" r="1" fill="#7c1d26" opacity="0.09"/>
+      <circle cx="0" cy="48" r="1" fill="#7c1d26" opacity="0.09"/>
+      <circle cx="48" cy="48" r="1" fill="#7c1d26" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#kolamGrid)"/>
+
+  <!-- Soft sun halo behind central horizon -->
+  <circle cx="800" cy="520" r="280" fill="#e5a93c" opacity="0.08"/>
+
+  <!-- Left Dravidian Temple Gopuram Silhouette -->
+  <g id="gopuram" fill="url(#gopuramGrad)">
+    <!-- Base Mandapam -->
+    <rect x="65" y="700" width="290" height="200"/>
+    <!-- Tier 1 -->
+    <polygon points="85,700 105,635 315,635 335,700"/>
+    <!-- Tier 2 -->
+    <polygon points="110,635 128,575 292,575 310,635"/>
+    <!-- Tier 3 -->
+    <polygon points="134,575 150,520 270,520 286,575"/>
+    <!-- Tier 4 -->
+    <polygon points="154,520 168,470 252,470 266,520"/>
+    <!-- Tier 5 -->
+    <polygon points="172,470 184,428 236,428 248,470"/>
+    <!-- Salai Roof -->
+    <path d="M180,428 Q210,378 240,428 Z"/>
+    <!-- Kalasam Spires -->
+    <rect x="193" y="368" width="6" height="26" rx="3"/>
+    <rect x="207" y="362" width="6" height="32" rx="3"/>
+    <rect x="221" y="368" width="6" height="26" rx="3"/>
+    <!-- Central Gateway Arch -->
+    <path d="M186,900 V775 Q210,745 234,775 V900 Z" fill="#fcf8ee" opacity="0.45"/>
+  </g>
+
+  <!-- Right Mirrored Gopuram -->
+  <use href="#gopuram" transform="translate(1180, 0)"/>
+
+  <!-- Rolling Tamil Paddy Fields -->
+  <path d="M0,785 Q380,720 800,780 T1600,755 V900 H0 Z" fill="#1b5e32" opacity="0.14"/>
+  <path d="M0,835 Q450,790 920,835 T1600,810 V900 H0 Z" fill="#1b5e32" opacity="0.19"/>
+</svg>

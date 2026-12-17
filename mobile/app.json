@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Uzhavan Direct",
+    "slug": "uzhavan-direct",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.jpg",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/logo.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#fbf6eb"
+    },
+    "android": {
+      "package": "com.uzhavan.direct",
+      "versionCode": 1,
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#fbf6eb",
+        "foregroundImage": "./assets/logo.jpg"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Uzhavan to upload photos of your farm produce.",
+          "cameraPermission": "Allow Uzhavan to take photos of your farm produce."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0f87f4fe-d9ae-4a12-adcb-9bb9876b8cee"
+      }
+    }
+  }
+}
